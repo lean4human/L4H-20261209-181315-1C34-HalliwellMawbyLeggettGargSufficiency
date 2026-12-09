@@ -24,6 +24,30 @@
           "value": "在观测给定全部时刻对的数据时，这个猜想问的是相容的成对概率表与所列关联不等式能否保证经典联合分布的存在。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3, a prescribed pair exists and the full-set polygon test reproduces the three-time test as in Eq. (4.4). The odd bound is one and the even bound is zero. Tables may have zero entries.",
+        "correspondence": {
+          "conclusion": "A single nonnegative real mass on all length-n sign assignments has the prescribed marginal for each pair and each pair of outcomes. One normalized prescribed pair gives the unit-mass condition by summing the four marginal equalities.",
+          "correspondence": "The frozen English README expresses the same implication as the actual bilingual publication input. Fin n corresponds to labels 1 through n by shifting indices, and Bool true and false correspond to +1 and −1. The filtered finite sums implement the prescribed pairs and outcomes.",
+          "definitions": "Fin n enumerates the n times, Bool encodes the two signs, and PairTables restricts prescribed entries to i < j. IsPairFamily specifies real, normalized, nonnegative probability tables and one common marginal per time. The definition corr is the sign-product expectation.",
+          "hypotheses": "For each admissible n and pair family, impose (4.3) for every full-length sign vector and (4.10) for every increasing triple under every choice of signs. Neither of these predicates requires zero odd moments or an operator representation of the correlations.",
+          "reviewer": "site-review-c2mHMQyQbin0z1X6yyhD3p_csmLV_xm59Mz8Bbrr6NE",
+          "scope": "This review covers the sufficiency conjecture for all pairs with n ≥ 3 and its associated definitions. The cyclic measurement setting in §§2–3 and the symmetric proofs in §§4.C–D concern distinct scopes. Six times is the counterexample size for the universal claim.",
+          "source_statement": "The paragraph introducing Eq. (4.10) in §4.B, p. 15, conjectures a sufficient condition for matching every pairwise probability. It inherits the sign and compatibility conventions of §1 and uses the full-set inequality (4.3) in §4.A."
+        },
+        "dependencies": "The target imports Mathlib for finite types, real arithmetic and finite sums. Its scope comes from arXiv:1906.04865v2, and the separately cited upstream theorem concerns the matching universal proposition.",
+        "domains": "Time is indexed by Fin n for a natural n, outcomes by Bool, pair probabilities and joint masses by ℝ, and configurations by Fin n → Bool. Only increasing pairs and triples occur.",
+        "evidence": {
+          "audit_sha256": "d74b85b8730e7583928729dcbaa600a11378db9ecdd3dde768cdb56af94bc991",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6bbca4b33b03b33a8fb57f0a74696adc7f5ab127f10afe06d17aeb5aa6429d5"
+        },
+        "nonvacuity": "The family with each pair entry 1/4 has common fair marginals and zero correlations for every n ≥ 3. Both correlation predicates hold. A prescribed pair exists for every allowed n, so matching its entries enforces joint normalization.",
+        "preparer": "site-publication-fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
+        "reviewer": "site-review-c2mHMQyQbin0z1X6yyhD3p_csmLV_xm59Mz8Bbrr6NE",
+        "source_sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338",
+        "target_digest": "6f8c87a40c287d2739e3095679ea3c5fffeb89f2bd0fa484af6a29b308f842ea"
+      },
       "source": {
         "authors": [
           "J. J. Halliwell",
@@ -35,7 +59,7 @@
         "revision": "fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
         "sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f8c87a40c287d2739e3095679ea3c5fffeb89f2bd0fa484af6a29b308f842ea"
     }
   }
