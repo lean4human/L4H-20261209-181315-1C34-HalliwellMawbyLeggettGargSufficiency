@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181315-1C34-HalliwellMawbyLeggettGargSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 3$. For every $1\\le i<j\\le n$, let $p_{ij}(a,b)$ be a nonnegative, normalized probability table on $\\{-1,1\\}^2$. Assume the tables are compatible at each shared time. That is, there exist one-time marginals $m_i$ such that\n$$\n\\sum_{b\\in\\{-1,1\\}}p_{ij}(a,b)=m_i(a),\n\\qquad\n\\sum_{a\\in\\{-1,1\\}}p_{ij}(a,b)=m_j(b)\n$$\nfor every $i<j$ and every $a,b\\in\\{-1,1\\}$. Define $C_{ij}=\\sum_{a,b\\in\\{-1,1\\}} ab\\,p_{ij}(a,b)$.\n\nAssume that every $s\\in\\{-1,1\\}^n$ satisfies the full-set $n$-gon inequality.\n$$\nn+2\\sum_{1\\le i<j\\le n}s_i s_j C_{ij}\\ \\ge\\\n\\begin{cases}\n1 & \\text{if } n \\text{ is odd},\\\\\n0 & \\text{if } n \\text{ is even}.\n\\end{cases}\n$$\nAssume also that every $1\\le i<j<k\\le n$ and every $a,b,c\\in\\{-1,1\\}$ satisfy the three-time Leggett–Garg inequality.\n$$\n1+ab\\,C_{ij}+ac\\,C_{ik}+bc\\,C_{jk}\\ge 0.\n$$\n\nMust there exist a probability mass function $\\mu$ on $\\{-1,1\\}^n$ such that, for every $i<j$ and every $a,b\\in\\{-1,1\\}$,\n$$\n\\sum_{\\substack{x\\in\\{-1,1\\}^n\\\\x_i=a,\\ x_j=b}}\\mu(x)=p_{ij}(a,b)?\n$$",
+          "title": "Halliwell–Mawby’s sufficiency conjecture for polygon and three-time Leggett–Garg inequalities",
+          "value": "The conjecture asks whether correlation inequalities and compatible pair tables suffice for a classical joint law when observations specify every pair of times."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$。对每一对时刻 $1\\le i<j\\le n$，给定 $\\{-1,1\\}^2$ 上非负且归一化的概率表 $p_{ij}(a,b)$。假设各表在共用时刻的边缘分布一致，即存在单时刻边缘分布 $m_i$，使每个 $i<j$ 及每组 $a,b\\in\\{-1,1\\}$ 都满足\n$$\n\\sum_{b\\in\\{-1,1\\}}p_{ij}(a,b)=m_i(a),\n\\qquad\n\\sum_{a\\in\\{-1,1\\}}p_{ij}(a,b)=m_j(b).\n$$\n定义关联量 $C_{ij}=\\sum_{a,b\\in\\{-1,1\\}} ab\\,p_{ij}(a,b)$。\n\n假设每个 $s\\in\\{-1,1\\}^n$ 都满足关于全体 $n$ 个时刻的多边形不等式。\n$$\nn+2\\sum_{1\\le i<j\\le n}s_i s_j C_{ij}\\ \\ge\\\n\\begin{cases}\n1 & n \\text{ 为奇数},\\\\\n0 & n \\text{ 为偶数}.\n\\end{cases}\n$$\n再假设每个 $1\\le i<j<k\\le n$ 及每组 $a,b,c\\in\\{-1,1\\}$ 都满足三时刻 Leggett–Garg 不等式。\n$$\n1+ab\\,C_{ij}+ac\\,C_{ik}+bc\\,C_{jk}\\ge 0.\n$$\n\n是否必然存在 $\\{-1,1\\}^n$ 上的概率质量函数 $\\mu$，使每个 $i<j$ 及每组 $a,b\\in\\{-1,1\\}$ 都满足\n$$\n\\sum_{\\substack{x\\in\\{-1,1\\}^n\\\\x_i=a,\\ x_j=b}}\\mu(x)=p_{ij}(a,b)?\n$$",
+          "title": "Halliwell–Mawby 关于多边形与三时刻 Leggett–Garg 不等式充分性的猜想",
+          "value": "在观测给定全部时刻对的数据时，这个猜想问的是相容的成对概率表与所列关联不等式能否保证经典联合分布的存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. J. Halliwell",
+          "C. Mawby"
+        ],
+        "locator": "§4.B, “Sufficient Conditions: A Conjecture,” p. 15, the paragraph introducing Eq. (4.10). The n-gon inequality is Eq. (4.3), §4.A, p. 13. Compatibility and the correlation definition are Eqs. (1.1)–(1.2), §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Halliwell and Mawby propose the general criterion in §4.B and prove the symmetric four- and five-time cases in §§4.C–D. TrureTuring formalizes a six-time refutation in D5.S3.Quantum.Contextuality.LeggettGargSixTimeSufficiencyRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
+        "sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338"
+      },
+      "state": "preparing",
+      "target_digest": "6f8c87a40c287d2739e3095679ea3c5fffeb89f2bd0fa484af6a29b308f842ea"
+    }
+  }
 }
