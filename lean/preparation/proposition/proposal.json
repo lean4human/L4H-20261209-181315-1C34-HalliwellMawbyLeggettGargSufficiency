@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 3$.",
+      "id": "time-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : HalliwellMawby.PairTables n), 3 ≤ n → HalliwellMawby.IsPairFamily p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $1\\le i<j\\le n$, let $p_{ij}(a,b)$ be a nonnegative, normalized probability table on $\\{-1,1\\}^2$.",
+      "id": "pair-tables",
+      "lean_fragment": "def HalliwellMawby.PairTables (n : ℕ) := Fin n → Fin n → Bool → Bool → ℝ\n\ndef HalliwellMawby.IsPairFamily {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  (∀ i j, i < j → (∀ a b, 0 ≤ p i j a b) ∧ (∑ a, ∑ b, p i j a b = 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume the tables are compatible at each shared time. That is, there exist one-time marginals $m_i$ such that\n$$\n\\sum_{b\\in\\{-1,1\\}}p_{ij}(a,b)=m_i(a),\n\\qquad\n\\sum_{a\\in\\{-1,1\\}}p_{ij}(a,b)=m_j(b)\n$$\nfor every $i<j$ and every $a,b\\in\\{-1,1\\}$.",
+      "id": "one-time-compatibility",
+      "lean_fragment": "  ∃ m : Fin n → Bool → ℝ,\n    ∀ i j, i < j →\n      (∀ a, ∑ b, p i j a b = m i a) ∧\n      (∀ b, ∑ a, p i j a b = m j b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $C_{ij}=\\sum_{a,b\\in\\{-1,1\\}} ab\\,p_{ij}(a,b)$.",
+      "id": "correlations",
+      "lean_fragment": "noncomputable def HalliwellMawby.sign (a : Bool) : ℝ := if a then 1 else -1\n\nnoncomputable def HalliwellMawby.corr {n : ℕ}\n    (p : HalliwellMawby.PairTables n) (i j : Fin n) : ℝ :=\n  ∑ a, ∑ b, HalliwellMawby.sign a * HalliwellMawby.sign b * p i j a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that every $s\\in\\{-1,1\\}^n$ satisfies the full-set $n$-gon inequality.\n$$\nn+2\\sum_{1\\le i<j\\le n}s_i s_j C_{ij}\\ \\ge\\\n\\begin{cases}\n1 & \\text{if } n \\text{ is odd},\\\\\n0 & \\text{if } n \\text{ is even}.\n\\end{cases}\n$$",
+      "id": "full-set-polygon",
+      "lean_fragment": "def HalliwellMawby.NGonInequalities {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  ∀ s : Fin n → Bool,\n    (if Odd n then (1 : ℝ) else 0) ≤\n      n + 2 * ∑ i, ∑ j, if i < j then\n        HalliwellMawby.sign (s i) * HalliwellMawby.sign (s j) * HalliwellMawby.corr p i j\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume also that every $1\\le i<j<k\\le n$ and every $a,b,c\\in\\{-1,1\\}$ satisfy the three-time Leggett–Garg inequality.\n$$\n1+ab\\,C_{ij}+ac\\,C_{ik}+bc\\,C_{jk}\\ge 0.\n$$",
+      "id": "three-time-lg",
+      "lean_fragment": "def HalliwellMawby.ThreeTimeLG {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  ∀ i j k, i < j → j < k → ∀ a b c : Bool,\n    0 ≤ 1 + HalliwellMawby.sign a * HalliwellMawby.sign b * HalliwellMawby.corr p i j +\n      HalliwellMawby.sign a * HalliwellMawby.sign c * HalliwellMawby.corr p i k +\n      HalliwellMawby.sign b * HalliwellMawby.sign c * HalliwellMawby.corr p j k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a probability mass function $\\mu$ on $\\{-1,1\\}^n$ such that, for every $i<j$ and every $a,b\\in\\{-1,1\\}$,\n$$\n\\sum_{\\substack{x\\in\\{-1,1\\}^n\\\\x_i=a,\\ x_j=b}}\\mu(x)=p_{ij}(a,b)?\n$$",
+      "id": "matching-joint-law",
+      "lean_fragment": "/-- The normalized pair marginals force the joint mass to sum to one for `3 ≤ n`. -/\ndef HalliwellMawby.HasJointDistribution {n : ℕ}\n    (p : HalliwellMawby.PairTables n) : Prop :=\n  ∃ μ : (Fin n → Bool) → ℝ,\n    (∀ x, 0 ≤ μ x) ∧\n    ∀ i j, i < j → ∀ a b,\n      (∑ x with x i = a ∧ x j = b, μ x) = p i j a b\n\n/-- Halliwell and Mawby, arXiv:1906.04865v2, §4.B, p. 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : HalliwellMawby.PairTables n), 3 ≤ n → HalliwellMawby.IsPairFamily p →\n    HalliwellMawby.NGonInequalities p → HalliwellMawby.ThreeTimeLG p →\n    HalliwellMawby.HasJointDistribution p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
+  "reading": {
+    "en": {
+      "contribution": "The target states the sufficiency implication for nonnegative, normalized, compatible binary tables at all n(n−1)/2 pairs, with the full-set polygon inequality for every sign vector and the three-time Leggett–Garg inequality on every triple and choice of signs.",
+      "credit": "J. J. Halliwell and C. Mawby posed the criterion in arXiv:1906.04865v2, §4.B, and proved the symmetric four- and five-time cases in §§4.C–D. TrureTuring supplies the formal six-time refutation at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Determine when data from measurements of a dichotomic variable at every pair of times can arise from a single classical joint probability law.",
+      "statement": "Let $n\\ge 3$. For every $1\\le i<j\\le n$, let $p_{ij}(a,b)$ be a nonnegative, normalized probability table on $\\{-1,1\\}^2$. Assume the tables are compatible at each shared time. That is, there exist one-time marginals $m_i$ such that\n$$\n\\sum_{b\\in\\{-1,1\\}}p_{ij}(a,b)=m_i(a),\n\\qquad\n\\sum_{a\\in\\{-1,1\\}}p_{ij}(a,b)=m_j(b)\n$$\nfor every $i<j$ and every $a,b\\in\\{-1,1\\}$. Define $C_{ij}=\\sum_{a,b\\in\\{-1,1\\}} ab\\,p_{ij}(a,b)$.\n\nAssume that every $s\\in\\{-1,1\\}^n$ satisfies the full-set $n$-gon inequality.\n$$\nn+2\\sum_{1\\le i<j\\le n}s_i s_j C_{ij}\\ \\ge\\\n\\begin{cases}\n1 & \\text{if } n \\text{ is odd},\\\\\n0 & \\text{if } n \\text{ is even}.\n\\end{cases}\n$$\nAssume also that every $1\\le i<j<k\\le n$ and every $a,b,c\\in\\{-1,1\\}$ satisfy the three-time Leggett–Garg inequality.\n$$\n1+ab\\,C_{ij}+ac\\,C_{ik}+bc\\,C_{jk}\\ge 0.\n$$\n\nMust there exist a probability mass function $\\mu$ on $\\{-1,1\\}^n$ such that, for every $i<j$ and every $a,b\\in\\{-1,1\\}$,\n$$\n\\sum_{\\substack{x\\in\\{-1,1\\}^n\\\\x_i=a,\\ x_j=b}}\\mu(x)=p_{ij}(a,b)?\n$$",
+      "title": "Halliwell–Mawby’s sufficiency conjecture for polygon and three-time Leggett–Garg inequalities"
+    },
+    "zh": {
+      "contribution": "目标保留全部时刻对的非负、归一化和边缘相容条件，对全体时刻的每个符号向量要求多边形不等式，并对每个三元组及其所有符号要求三时刻 Leggett–Garg 不等式。结论要求联合分布匹配全部成对概率。",
+      "credit": "J. J. Halliwell 与 C. Mawby 在 arXiv:1906.04865v2 第 4.B 节提出猜想，并在第 4.C–D 节证明四时刻和五时刻的对称情形。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 给出六时刻形式化否证。",
+      "motivation": "当每对测量时刻的二值变量概率表都已给定时，判断这些成对数据何时来自同一个经典联合概率分布。",
+      "statement": "设 $n\\ge 3$。对每一对时刻 $1\\le i<j\\le n$，给定 $\\{-1,1\\}^2$ 上非负且归一化的概率表 $p_{ij}(a,b)$。假设各表在共用时刻的边缘分布一致，即存在单时刻边缘分布 $m_i$，使每个 $i<j$ 及每组 $a,b\\in\\{-1,1\\}$ 都满足\n$$\n\\sum_{b\\in\\{-1,1\\}}p_{ij}(a,b)=m_i(a),\n\\qquad\n\\sum_{a\\in\\{-1,1\\}}p_{ij}(a,b)=m_j(b).\n$$\n定义关联量 $C_{ij}=\\sum_{a,b\\in\\{-1,1\\}} ab\\,p_{ij}(a,b)$。\n\n假设每个 $s\\in\\{-1,1\\}^n$ 都满足关于全体 $n$ 个时刻的多边形不等式。\n$$\nn+2\\sum_{1\\le i<j\\le n}s_i s_j C_{ij}\\ \\ge\\\n\\begin{cases}\n1 & n \\text{ 为奇数},\\\\\n0 & n \\text{ 为偶数}.\n\\end{cases}\n$$\n再假设每个 $1\\le i<j<k\\le n$ 及每组 $a,b,c\\in\\{-1,1\\}$ 都满足三时刻 Leggett–Garg 不等式。\n$$\n1+ab\\,C_{ij}+ac\\,C_{ik}+bc\\,C_{jk}\\ge 0.\n$$\n\n是否必然存在 $\\{-1,1\\}^n$ 上的概率质量函数 $\\mu$，使每个 $i<j$ 及每组 $a,b\\in\\{-1,1\\}$ 都满足\n$$\n\\sum_{\\substack{x\\in\\{-1,1\\}^n\\\\x_i=a,\\ x_j=b}}\\mu(x)=p_{ij}(a,b)?\n$$",
+      "title": "Halliwell–Mawby 关于多边形与三时刻 Leggett–Garg 不等式充分性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181315-1C34-HalliwellMawbyLeggettGargSufficiency",
+  "review_scope": {
+    "boundary_cases": "At n = 3, a prescribed pair exists and the full-set polygon test reproduces the three-time test as in Eq. (4.4). The odd bound is one and the even bound is zero. Tables may have zero entries.",
+    "correspondence": {
+      "conclusion": "A single nonnegative real mass on all length-n sign assignments has the prescribed marginal for each pair and each pair of outcomes. One normalized prescribed pair gives the unit-mass condition by summing the four marginal equalities.",
+      "correspondence": "The frozen English README expresses the same implication as the actual bilingual publication input. Fin n corresponds to labels 1 through n by shifting indices, and Bool true and false correspond to +1 and −1. The filtered finite sums implement the prescribed pairs and outcomes.",
+      "definitions": "Fin n enumerates the n times, Bool encodes the two signs, and PairTables restricts prescribed entries to i < j. IsPairFamily specifies real, normalized, nonnegative probability tables and one common marginal per time. The definition corr is the sign-product expectation.",
+      "hypotheses": "For each admissible n and pair family, impose (4.3) for every full-length sign vector and (4.10) for every increasing triple under every choice of signs. Neither of these predicates requires zero odd moments or an operator representation of the correlations.",
+      "reviewer": "site-review-c2mHMQyQbin0z1X6yyhD3p_csmLV_xm59Mz8Bbrr6NE",
+      "scope": "This review covers the sufficiency conjecture for all pairs with n ≥ 3 and its associated definitions. The cyclic measurement setting in §§2–3 and the symmetric proofs in §§4.C–D concern distinct scopes. Six times is the counterexample size for the universal claim.",
+      "source_statement": "The paragraph introducing Eq. (4.10) in §4.B, p. 15, conjectures a sufficient condition for matching every pairwise probability. It inherits the sign and compatibility conventions of §1 and uses the full-set inequality (4.3) in §4.A."
+    },
+    "dependencies": "The target imports Mathlib for finite types, real arithmetic and finite sums. Its scope comes from arXiv:1906.04865v2, and the separately cited upstream theorem concerns the matching universal proposition.",
+    "domains": "Time is indexed by Fin n for a natural n, outcomes by Bool, pair probabilities and joint masses by ℝ, and configurations by Fin n → Bool. Only increasing pairs and triples occur.",
+    "nonvacuity": "The family with each pair entry 1/4 has common fair marginals and zero correlations for every n ≥ 3. Both correlation predicates hold. A prescribed pair exists for every allowed n, so matching its entries enforces joint normalization.",
+    "preparer": "site-publication-fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
+    "reviewer": "site-review-c2mHMQyQbin0z1X6yyhD3p_csmLV_xm59Mz8Bbrr6NE",
+    "source_sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338",
+    "target_digest": "6f8c87a40c287d2739e3095679ea3c5fffeb89f2bd0fa484af6a29b308f842ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. J. Halliwell",
+      "C. Mawby"
+    ],
+    "locator": "§4.B, “Sufficient Conditions: A Conjecture,” p. 15, the paragraph introducing Eq. (4.10). The n-gon inequality is Eq. (4.3), §4.A, p. 13. Compatibility and the correlation definition are Eqs. (1.1)–(1.2), §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Halliwell and Mawby propose the general criterion in §4.B and prove the symmetric four- and five-time cases in §§4.C–D. TrureTuring formalizes a six-time refutation in D5.S3.Quantum.Contextuality.LeggettGargSixTimeSufficiencyRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "fc2f78d37e2ea764cc9b3f6180afd8fba8247d04",
+    "sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338"
+  },
+  "source_digest": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338",
+  "sources": {
+    "README.md": {
+      "sha256": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Only entries with `i < j` represent prescribed pair marginals. -/\ndef HalliwellMawby.PairTables (n : ℕ) := Fin n → Fin n → Bool → Bool → ℝ\n\ndef HalliwellMawby.IsPairFamily {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  (∀ i j, i < j → (∀ a b, 0 ≤ p i j a b) ∧ (∑ a, ∑ b, p i j a b = 1)) ∧\n  ∃ m : Fin n → Bool → ℝ,\n    ∀ i j, i < j →\n      (∀ a, ∑ b, p i j a b = m i a) ∧\n      (∀ b, ∑ a, p i j a b = m j b)\n\nnoncomputable def HalliwellMawby.sign (a : Bool) : ℝ := if a then 1 else -1\n\nnoncomputable def HalliwellMawby.corr {n : ℕ}\n    (p : HalliwellMawby.PairTables n) (i j : Fin n) : ℝ :=\n  ∑ a, ∑ b, HalliwellMawby.sign a * HalliwellMawby.sign b * p i j a b\n\ndef HalliwellMawby.NGonInequalities {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  ∀ s : Fin n → Bool,\n    (if Odd n then (1 : ℝ) else 0) ≤\n      n + 2 * ∑ i, ∑ j, if i < j then\n        HalliwellMawby.sign (s i) * HalliwellMawby.sign (s j) * HalliwellMawby.corr p i j\n      else 0\n\ndef HalliwellMawby.ThreeTimeLG {n : ℕ} (p : HalliwellMawby.PairTables n) : Prop :=\n  ∀ i j k, i < j → j < k → ∀ a b c : Bool,\n    0 ≤ 1 + HalliwellMawby.sign a * HalliwellMawby.sign b * HalliwellMawby.corr p i j +\n      HalliwellMawby.sign a * HalliwellMawby.sign c * HalliwellMawby.corr p i k +\n      HalliwellMawby.sign b * HalliwellMawby.sign c * HalliwellMawby.corr p j k\n\n/-- The normalized pair marginals force the joint mass to sum to one for `3 ≤ n`. -/\ndef HalliwellMawby.HasJointDistribution {n : ℕ}\n    (p : HalliwellMawby.PairTables n) : Prop :=\n  ∃ μ : (Fin n → Bool) → ℝ,\n    (∀ x, 0 ≤ μ x) ∧\n    ∀ i j, i < j → ∀ a b,\n      (∑ x with x i = a ∧ x j = b, μ x) = p i j a b\n\n/-- Halliwell and Mawby, arXiv:1906.04865v2, §4.B, p. 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : HalliwellMawby.PairTables n), 3 ≤ n → HalliwellMawby.IsPairFamily p →\n    HalliwellMawby.NGonInequalities p → HalliwellMawby.ThreeTimeLG p →\n    HalliwellMawby.HasJointDistribution p\n",
+    "state": "preparing",
+    "target_digest": "6f8c87a40c287d2739e3095679ea3c5fffeb89f2bd0fa484af6a29b308f842ea"
+  },
+  "target_id": "proposition"
+}
