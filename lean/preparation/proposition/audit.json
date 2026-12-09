@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff includes n = 3, the three-time case discussed in Eq. (4.4), and permits both odd and even n.",
+      "clause": "time-domain",
+      "conclusion": "At every allowed count the implication asks for a joint distribution on all n time coordinates.",
+      "definitions": "Fin n has the same increasing-order structure as times 1 through n after adding one to its zero-based indices.",
+      "dependencies": "The natural-number bound and Fin indices feed into the pair, triple and configuration sums in the target.",
+      "hypotheses": "The hypothesis 3 ≤ n follows the conjecture setting of at least three times and precedes the pair-family and correlation hypotheses.",
+      "nonvacuity": "There are at least three coordinates and hence at least one prescribed pair for every allowed time count.",
+      "quantifiers": "The outer quantifiers range over every natural time count n and every table family p at that count.",
+      "scope_and_credit": "The all-time statement is Halliwell and Mawby’s §4.B conjecture, with n = 6 used by TrureTuring to refute it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed. Values at nonincreasing pairs in the Lean function have no prescribed role.",
+      "clause": "pair-tables",
+      "conclusion": "The joint law is required to reproduce these full tables, including their individual entries and hence correlations.",
+      "definitions": "PairTables is a real-valued function of two Fin n indices and two Boolean outcomes representing the four entries.",
+      "dependencies": "The count of four entries comes from Bool at both endpoints, and the joint-law normalization later uses a prescribed pair.",
+      "hypotheses": "IsPairFamily requires every entry to be nonnegative and sums each prescribed table to one.",
+      "nonvacuity": "A constant value of one quarter on the four outcomes gives a valid normalized table for every pair.",
+      "quantifiers": "For each increasing pair of times, nonnegativity is required for both signs at both endpoints.",
+      "scope_and_credit": "The all-pair domain appears at the start of §4.B, with nonnegativity stated on p. 15 as the two-time LG conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A time appearing as a first index and as a second index uses the same m. Endpoint times also have incident pairs.",
+      "clause": "one-time-compatibility",
+      "conclusion": "A single common family of one-time marginals is part of the input conditions for the joint extension implication.",
+      "definitions": "Summing over the second coordinate gives m at the first time, and summing over the first coordinate gives m at the second time.",
+      "dependencies": "Every m entry is a sum of nonnegative entries in an incident normalized pair, so m is itself a probability marginal.",
+      "hypotheses": "The endpoint equations apply simultaneously to every prescribed pair, so all occurrences of each shared time agree.",
+      "nonvacuity": "The constant fair pair tables support m assigning one half to each sign at every time.",
+      "quantifiers": "There exists one function m of time and sign, shared by every increasing pair, with each endpoint equation holding at every outcome.",
+      "scope_and_credit": "This is the all-pair extension of the shared marginal equation (1.1) from §1, inherited in §4.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs may have zero or extremal correlation. The inequality predicates access only increasing pairs.",
+      "clause": "correlations",
+      "conclusion": "This supplies the C indexed by each pair to the polygon and three-time formulas, while the joint still matches the full table.",
+      "definitions": "The map sign sends true to +1 and false to −1, and corr is the finite expectation of their product against p.",
+      "dependencies": "The product of the two signs corresponds directly to the product of the outcomes in the algebraic Eq. (1.2).",
+      "hypotheses": "The correlation inequalities use the values derived from the given tables, with real arithmetic throughout.",
+      "nonvacuity": "The fair independent pair table gives zero correlation by cancellation of its two like-sign and two unlike-sign terms.",
+      "quantifiers": "A correlation is computed at each prescribed pair by summing over both endpoint outcome variables.",
+      "scope_and_credit": "Halliwell and Mawby define this quantity in §1, and §4.B uses it to constrain all specified pair probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the odd bound simplifies to the LG form in Eq. (4.4). At n = 4 and n = 5 it gives Eq. (4.5).",
+      "clause": "full-set-polygon",
+      "conclusion": "This is an antecedent in the proposed sufficiency implication and retains the same inequality sense as Eq. (4.3).",
+      "definitions": "Lean uses a double sum that is zero on i ≥ j and on each increasing pair includes the sign product times corr.",
+      "dependencies": "The parity case uses Odd n, and the sum uses corr of the given two-time probability tables.",
+      "hypotheses": "The lower bound is one for odd n and zero for even n, and the full expression is n plus twice the sum.",
+      "nonvacuity": "Zero correlations leave the left expression equal to n, satisfying the bound for either parity and every sign vector.",
+      "quantifiers": "Each sign vector s on all n coordinates is tested, and the sum ranges over every pair with i < j.",
+      "scope_and_credit": "The source is §4.A Eq. (4.3), invoked in §4.B. Its word equalities refers to the displayed inequalities over the full time set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 there is one increasing triple. A simultaneous sign reversal repeats the same condition without changing its scope.",
+      "clause": "three-time-lg",
+      "conclusion": "This is the other correlation assumption of the sufficiency implication, directly corresponding to Eq. (4.10).",
+      "definitions": "The three products use indices ij, ik and jk, with outcome factors ab, ac and bc in that respective order.",
+      "dependencies": "Because i < j and j < k imply i < k, all three correlations come from the prescribed increasing pairs.",
+      "hypotheses": "The sum of these terms with constant one is constrained to be greater than or equal to zero.",
+      "nonvacuity": "The condition has value one for independent fair pair tables, so the lower bound is achieved or exceeded on a realizable input.",
+      "quantifiers": "For every i < j < k and every assignment to three Boolean outcomes, Lean checks the corresponding inequality.",
+      "scope_and_credit": "The condition is the three-time Leggett–Garg inequality that Halliwell and Mawby impose for every triple in §4.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any specified pair the four outcome fibers partition the entire domain, so summing the four equalities forces total mass one.",
+      "clause": "matching-joint-law",
+      "conclusion": "All specified pairwise probability entries are recovered exactly by summing μ over the corresponding fibers.",
+      "definitions": "The domain of μ is the finite type of Boolean assignments to all times, and the filtered sum groups configurations by x_i and x_j.",
+      "dependencies": "The unit-mass implication uses only finite sums and pair normalization. The Lean assembly retains all antecedents in their original direction.",
+      "hypotheses": "The preceding hypotheses supply n ≥ 3 and at least one normalized pair. The witness μ is pointwise nonnegative.",
+      "nonvacuity": "The independent fair family admits the probability mass that assigns 2 to the power −n to every full sign assignment.",
+      "quantifiers": "A single μ must exist for the given n and p, and every increasing pair and outcome pair must satisfy its equality.",
+      "scope_and_credit": "Existence of a matching joint probability is the authors’ §4.B consequent. The six-time counterexample is TrureTuring’s later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6bbca4b33b03b33a8fb57f0a74696adc7f5ab127f10afe06d17aeb5aa6429d5",
+  "repository": "lean4human/L4H-20261209-181315-1C34-HalliwellMawbyLeggettGargSufficiency",
+  "reviewer_operation": "site-review-c2mHMQyQbin0z1X6yyhD3p_csmLV_xm59Mz8Bbrr6NE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses anchor the complete target to the frozen README and Target.lean. The natural time count and binary domain come from the setting of §§1 and 4. The admissible data consist of normalized nonnegative tables for all increasing pairs and an agreed one-time marginal at every shared time, as in Eq. (1.1) and §4.B. Correlation means the expectation in Eq. (1.2). The antecedent tests the full-set odd/even polygon inequality in Eq. (4.3) for every sign vector and the inequality in Eq. (4.10) for every triple and signs. The consequent is one nonnegative joint mass whose every specified pair marginal agrees, as requested immediately before Eq. (4.10). A normalized prescribed pair partitions all configurations into four fibers, forcing total mass one. The translation keeps Halliwell and Mawby’s sufficiency direction and the scope of all pairs. The frozen conjecture and the later TrureTuring six-time refutation are attributed separately.",
+  "source_digest": "c3ba57137148ab12d49ffd705631f6fef6b198559522af627651bfbde9536338",
+  "target_id": "proposition"
+}
